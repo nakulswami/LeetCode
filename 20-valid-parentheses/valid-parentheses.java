@@ -11,7 +11,9 @@ class Solution {
                 if(c == ')' && t != '(' ||
                 c == '}' && t != '{' ||
                 c == ']' && t!= '['
-                ) return false;
+                ) {
+                    return false;
+                }
             }
         }
         return st.isEmpty();
