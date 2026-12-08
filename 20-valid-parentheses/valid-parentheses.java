@@ -2,19 +2,19 @@ class Solution {
     public boolean isValid(String s) {
         Stack<Character> st = new Stack<>();
 
-        for(char c : s.toCharArray()){
-            if(c == '(' || c == '{' || c == '['){
-                st.push(c);
-            } else {
-                if(st.isEmpty()) return false;
-                char t = st.pop();
-                if(c == ')' && t != '(' ||
-                c == '}' && t != '{' ||
-                c == ']' && t!= '['
-                ) {
+        for(int i  = 0; i < s.length(); i++){
+            char ch = s.charAt(i);
+             if(ch=='('){
+                st.push(')');
+             } else if(ch == '{'){
+                st.push('}');
+             } else if( ch == '['){
+                st.push(']');
+             } else{
+                if(st.isEmpty() || st.pop() != ch){
                     return false;
                 }
-            }
+             }
         }
         return st.isEmpty();
     }
