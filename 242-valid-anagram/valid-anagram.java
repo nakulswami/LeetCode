@@ -1,9 +1,10 @@
 class Solution {
     public boolean isAnagram(String s, String t) {
-        char[] x = s.toCharArray();
-        char[] y = t.toCharArray();
-        Arrays.sort(x);
-        Arrays.sort(y);
-        return Arrays.equals(x,y);
+        char[] s1 = s.toCharArray();
+        char[] s2 = t.toCharArray();
+        Arrays.sort(s1);
+        Arrays.sort(s2);
+
+        return Arrays.equals(s1, s2);
     }
 }
