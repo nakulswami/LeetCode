@@ -5,8 +5,9 @@ class Solution {
         Stack<Integer> st = new Stack<>();
 
         for(int i = 0; i < n; i++){
-            while(!st.isEmpty() && temp[st.peek()] < temp[i]){
-                ans[st.peek()] = i - st.pop();
+            while(!st.isEmpty() && temp[i] > temp[st.peek()]){
+                int j = st.pop();
+                ans[j] = i - j;
             }
             st.push(i);
         }
